@@ -1,0 +1,319 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>construction Exam Quiz</title>
+
+    <!-- Meta Tags for Social Media Sharing -->
+    <meta property="og:title" content="construction Exam Quiz" />
+    <meta property="og:description" content="Japan Construction Exam Mock Test (Part 1: Q1-30) by Aryan Ahmed" />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans JP', sans-serif;
+            user-select: none;
+            background-color: #f8fafc;
+        }
+        .japanese-text {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        /* Watermark Grid */
+        .watermark-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 2rem;
+            opacity: 0.05;
+            overflow: hidden;
+        }
+        .watermark-item {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #000;
+            transform: rotate(-25deg);
+            white-space: nowrap;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .watermark-item {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col relative">
+
+    <!-- Watermark Background -->
+    <div class="watermark-grid">
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+        <div class="watermark-item">আরিয়ান আহমেদ • 01816973927</div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-hard-hat text-2xl text-yellow-400"></i>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide">construction Exam Quiz</h1>
+                    <p class="text-xs text-indigo-200">প্রস্তুতকারক: আরিয়ান আহমেদ</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <a href="https://wa.me/8801816973927" target="_blank" class="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs md:text-sm px-3 py-1.5 rounded-full shadow transition font-semibold">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>01816973927</span>
+                </a>
+
+                <div class="flex items-center space-x-2 text-xs md:text-sm bg-indigo-800 px-3 py-1.5 rounded-full border border-indigo-500">
+                    <i class="fa-solid fa-check-circle text-green-400"></i>
+                    <span id="score-counter" class="font-semibold">স্কোর: 0 / 0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 z-20">
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col h-fit">
+            <h2 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-list-ol text-indigo-600"></i> প্রশ্ন নির্বাচন
+            </h2>
+            
+            <div class="mb-4">
+                <label for="jump-select" class="block text-sm font-medium text-slate-600 mb-1">প্রশ্ন বেছে নিন:</label>
+                <select id="jump-select" class="w-full p-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </select>
+            </div>
+
+            <!-- Progress Info -->
+            <div class="space-y-2 text-sm text-slate-600 mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                <div class="flex justify-between">
+                    <span>মোট প্রশ্ন:</span>
+                    <span id="total-q-count" class="font-bold text-slate-800">30</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>উত্তর দেওয়া হয়েছে:</span>
+                    <span id="answered-count" class="font-bold text-indigo-600">0</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 mt-2">
+                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Contact Box -->
+            <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 text-xs text-slate-600 mb-4">
+                <p class="font-bold text-indigo-800 mb-1 flex items-center gap-1">
+                    <i class="fa-solid fa-headset"></i> যেকোনো সমস্যায় যোগাযোগ:
+                </p>
+                <p class="font-medium text-slate-700">আরিয়ান আহমেদ</p>
+                <a href="https://wa.me/8801816973927" target="_blank" class="text-green-700 font-bold flex items-center gap-1 mt-1 hover:underline">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp: 01816973927
+                </a>
+            </div>
+
+            <button id="reset-btn" class="w-full py-2 px-4 bg-red-50 text-red-600 hover:bg-red-100 font-semibold rounded-lg border border-red-200 transition text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i> রিসেট টেস্ট (Reset)
+            </button>
+        </aside>
+
+        <!-- Quiz Area -->
+        <section class="lg:col-span-3 flex flex-col gap-4">
+            
+            <div id="quiz-card" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between min-h-[350px]">
+                <div>
+                    <!-- Question Header -->
+                    <div class="flex justify-between items-center mb-4">
+                        <span id="q-number" class="bg-indigo-100 text-indigo-800 text-sm font-bold px-3 py-1 rounded-full">
+                            প্রশ্ন ১ / ৩০
+                        </span>
+                        <span id="q-status" class="text-xs font-semibold px-2.5 py-1 rounded hidden">
+                        </span>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div id="q-text" class="text-lg md:text-xl font-bold text-slate-800 mb-6 japanese-text leading-relaxed">
+                        প্রশ্ন লোড হচ্ছে...
+                    </div>
+
+                    <!-- Diagram Indicator -->
+                    <div id="q-image-container" class="hidden mb-6 flex justify-center">
+                        <div class="p-3 border border-slate-200 rounded-lg bg-slate-50 max-w-sm text-center">
+                            <div class="text-slate-600 font-medium text-sm">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Options Container -->
+                    <div id="options-container" class="space-y-3 mb-6">
+                    </div>
+                </div>
+
+                <!-- Explanation / Feedback -->
+                <div id="feedback-box" class="hidden p-4 rounded-lg mb-4 text-sm font-medium">
+                </div>
+
+                <!-- Controls -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button id="prev-btn" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> পূর্ববর্তী (Prev)
+                    </button>
+                    
+                    <button id="next-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+                        পরবর্তী (Next) <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 text-center py-4 text-sm mt-auto z-20 border-t border-slate-700">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>construction Exam Quiz</p>
+            <p class="flex items-center gap-2">
+                <span>তৈরি করেছেন: <strong class="text-white">আরিয়ান আহমেদ</strong></span> | 
+                <a href="https://wa.me/8801816973927" target="_blank" class="text-green-400 hover:underline flex items-center gap-1 font-semibold">
+                    <i class="fa-brands fa-whatsapp"></i> 01816973927
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Execution -->
+    <script>
+        // Questions 1 to 30 Dataset
+        const questions = [
+            { id: 1, text: "(1) ながれよくこうじをすすめるには、せんもんこうじぎょうしゃかんのなにがたいせつですか", options: ["1. いったいかん", "2. チームワーク", "3. うちあわせ"], correct: 2, explanation: "সঠিক উত্তর: 3. うちあわせ (কাজ মসৃণভাবে পরিচালনার জন্য মিটিং বা আলোচনা গুরুত্বপূর্ণ।)" },
+            { id: 2, text: "(2) けんせつこうじをけんせつぎょうしゃにちゅうもんすること そしきやきぎょうをなんと言いますか", options: ["1. チームワーク", "2. かんりしゃ", "3. せんもんこうじぎょうしゃ", "4. はっちゅうしゃ"], correct: 3, explanation: "সঠিক উত্তর: 4. はっちゅうしゃ (অর্ডার প্রদানকারী বা ক্লায়েন্ট।)" },
+            { id: 3, text: "(3) せっけいしゃのしごとをなんですか", options: ["1. こうじがずめんどおりにおこなわれているかどうかをかくにんするぎじゅつしゃです。", "2. はっちゅうしゃのようきゅうをじつげんするためのせっけいとしょをさくせいするぎじゅつしゃです。", "3. こうじげんばをかんとくし、しきをとるぎじゅつしゃです。"], correct: 1, explanation: "সঠিক উত্তর: 2 (ডিজাইনারের কাজ হলো ক্লায়েন্টের চাহিদা অনুযায়ী ব্লুপ্রিন্ট ও ডকুমেন্ট তৈরি করা।)" },
+            { id: 4, text: "(4) にほんの けんせつげんばでたいせつにしていることは、なんですか", options: ["1. はっちゅうしゃ", "2. いったいかん", "3. けんせつげんばでのじこをふせぐ"], correct: 2, explanation: "সঠিক উত্তর: 3. けんせつげんばでのじこをふせぐ (নির্মাণস্থলে দুর্ঘটনা রোধ করা সবচেয়ে গুরুত্বপূর্ণ।)" },
+            { id: 5, text: "(5) にほんのけんせつげんばでよくつかわれる あいさつにはなんですか", options: ["1. ごあんぜん", "2. おつかれさまです"], correct: 0, explanation: "সঠিক উত্তর: 1. ごあんぜんに (নিরাপত্তা শুভেচ্ছা।)" },
+            { id: 6, text: "(6) かせんにながれる みずのりょうをちょうせいするこうじをなんと言いますか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろこうじ"], correct: 1, explanation: "সঠিক উত্তর: b. ダム こうじ (ড্যাম নির্মাণ কাজ নদীর পানির পরিমাণ নিয়ন্ত্রণ করে।)" },
+            { id: 7, text: "(7) ひとやくるまがつうこうするための作るこうじなんですか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろこうじ"], correct: 2, explanation: "সঠিক উত্তর: c. どうろこうじ (রাস্তা নির্মাণ কাজ।)" },
+            { id: 8, text: "(8) さんがく トンネルは、、主しゅとしてさんがくぶのこうがんをくっさくするトンネル こうほう", options: ["a. かいさくトンネル", "b. さんがくトンネル", "c. すいしんトンネル", "d. シールドトンネル"], correct: 1, explanation: "সঠিক উত্তর: b. さんがくトンネル (মাউন্টেন টানেল প্রণালী।)" },
+            { id: 9, text: "(9) ちひょうめん から どどめしほこうでじやまのほうかいをふせぎながらくっさくするなんと言いますか", options: ["a. かいさくトンネル", "b. さんがくトンネル", "c. すいしんトンネル", "d. シールドトンネル"], correct: 0, explanation: "সঠিক উত্তর: a. かいさくトンネル (Cut and Cover Tunneling)।" },
+            { id: 10, text: "(10) うみやかわをわたるためのつうろとなるはしをなんと言いいますか", options: ["a. かいがんこうじ", "b. ダム こうじ", "c. どうろ こうじ", "d. きょうりょうこうじ"], correct: 3, explanation: "সঠিক উত্তর: d. きょうりょうこうじ (ব্রিজ/সেতু নির্মাণ কাজ।)" },
+            { id: 11, text: "(11) みなとやくうこうなどのしせつをうみやかわにけんせつする こうじをなんと言いいますか", options: ["a. かいがんこうじ", "b. どうろこうじ", "c. きょうりょうこうじ", "d. かいようどぼくこうじ"], correct: 3, explanation: "সঠিক উত্তর: d. かいようどぼくこうじ (মেরイン/মেরিটাইম সিভিল ইঞ্জিনিয়ারিং)।" },
+            { id: 12, text: "(12) ふねがとまる がんぺきなみをふせぐぼうはていふねがあんぜんにとおる こうろこうじょうなどが建たつする なんと言か", options: ["a. かいようどぼくこうじ", "b. かいがんこうじ", "c. うめたてち"], correct: 1, explanation: "সঠিক উত্তর: b. かいがんこうじ (উপকূলীয় নির্মাণ কাজ।)" },
+            { id: 13, text: "(13) マンションやこだてなどのじゅうたく、ビル、びょういん、がっこう、レストランなど、せいかつするために ひつよう たてものを作るこうじをなんと言いいますか。", options: ["1. じゅんびこうじ", "2. けんちくこうじ", "3. どぼくこうじ"], correct: 1, explanation: "সঠিক উত্তর: 2. けんちくこうじ (বিল্ডিং নির্মাণ কাজ)।" },
+            { id: 14, text: "(14) てっきんコンクリート こうぞうはなんとよばれますか。", options: ["1. てっきんをくんだかたわくにコンクリートをながしこんでかためたこうぞうをしています。", "2. はしらやはりにてっこつをしようしたこうぞうをしています。"], correct: 0, explanation: "সঠিক উত্তর: 1 (Reinforced Concrete Structure)।" },
+            { id: 15, text: "(15) てっこつぞうはなんとよばれますか。", options: ["1. てっきんをくんだかたわくにコンクリートをながしこんでかためたこうぞうをしています。", "2. はしらやはりにてっこつをしようしたこうぞうをしています。", "3. てっこつのまわりにてっきんをくんで、コンクリートをうちこんでたてものを作つくりま。"], correct: 1, explanation: "সঠিক উত্তর: 2 (Steel Frame Structure)।" },
+            { id: 16, text: "(16) もくぞう なんとよばれますか。", options: ["1. いっぱんじゅうたくでおおくもちいられる こうぞうで、はしらやはりにもくざいをしようたたてもののこうぞうのことです", "2. はしらやはりにてっこつをしようしたこうぞうをしています。", "3. てっこつのまわりにてっきんをくんで、コンクリートをうちこんでたてものを作つくり。"], correct: 0, explanation: "সঠিক উত্তর: 1 (Wooden structure)।" },
+            { id: 17, text: "(17) くっさくこうじによってつちのかべがくずれないようにすることをなんといいますか。", options: ["1. じゅんびこうじ", "2. どぼくこうじ", "3. やまどめこうじ", "4. くいこうじ"], correct: 2, explanation: "সঠিক উত্তর: 3. やまどめこうじ (মাটি ধসে পড়া রোধের ব্যবস্থা)।" },
+            { id: 18, text: "(18) ちちゅうにかりのかべをつくり、かべがくずれないようにささえるをなんといいますか", options: ["1. どぼく", "2. やまどめ", "3. くいこうじ", "4. しほこう"], correct: 3, explanation: "সঠিক উত্তর: 4. しほこう (Shoring Support)।" },
+            { id: 19, text: "(19) たてものをささえるためのくいをちちゅうにうめ込こみをなんといいますか。", options: ["1. どぼく", "2. やまどめ", "3. くいこうじ", "4. しほこう"], correct: 2, explanation: "সঠিক উত্তর: 3. くいこうじ (পাইলিংয়ের কাজ)।" },
+            { id: 20, text: "(20) げんばで作るくいのこうほうはなんとよばれますか。", options: ["1. きせいくい", "2. ばしょうち コンクリートくい"], correct: 1, explanation: "সঠিক উত্তর: 2. ばしょうち コンクリートくい (Cast-in-place pile)।" },
+            { id: 21, text: "(21) こうじょうでせいさくしたくいをはこびこんで作るくいのこうほうはなんとよばれますか。", options: ["1. きせいくい", "2. ばしょうち コンクリートくい"], correct: 0, explanation: "সঠিক উত্তর: 1. きせいくい (Precast Pile)।" },
+            { id: 22, text: "(22) 地面より下の構造物を作るために、地面を掘削するをなんと言いいますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ"], correct: 1, explanation: "সঠিক উত্তর: 2. どこうじ (মাটি খননের কাজ)।" },
+            { id: 23, text: "(23) 基礎、柱、梁、壁面、床などで構成される建物の構造部分をなんと言いいますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ", "4. くたい"], correct: 3, explanation: "সঠিক উত্তর: 4. くたい (মূল স্ট্রাকচার বা বডি)।" },
+            { id: 24, text: "(24) 土工事完了後は、地下の行なわれる工事をなんと言いいますか", options: ["1. くたいこうじ", "2. どこうじ", "3. くいこうじ", "4. ちかくたいこうじ"], correct: 3, explanation: "সঠিক উত্তর: 4. ちかくたいこうじ (ভূগর্ভস্থ স্ট্রাকচার ওয়ার্ক)।" },
+            { id: 25, text: "(25) 大きな建物の建築では、重量鉄骨を使って骨組がつくられます。この工事をなんと言いいますか", options: ["1. ちかくたいこうじ", "2. どこうじ", "3. くいこうじ", "4. てっこつこうじ"], correct: 3, explanation: "সঠিক উত্তর: 4. てっこつこうじ (স্টীল ফ্রেমিং কনস্ট্রাকশন)।" },
+            { id: 26, text: "(26) 建物を地震の揺れに強くすることで倒壊を防ぐために工事をなんと言いいますか", options: ["1. てっこつこうじ", "2. いしこうじ", "3. たいしんこうじ"], correct: 2, explanation: "সঠিক উত্তর: 3. たいしんこうじ (ভূমিকম্প প্রতিরোধী স্ট্রাকチャー কাজ)।" },
+            { id: 27, text: "(27) 地震のエネルギーを建物に伝にくくするために、基礎部分にアイソレータやダンパーなどの取り付ける機構をなんと言いいますか", options: ["1. めんしんそうち", "2. バックホウ", "3. クラムシェル"], correct: 0, explanation: "সঠিক উত্তর: 1. めんしんそうち (Seismic Isolator System)।" },
+            { id: 28, text: "(28) これはなんと言いいますか", options: ["1. バックホウ", "2. めんしんそうち", "3. クラムシェル"], correct: 1, explanation: "সঠিক উত্তর: 2. めんしんそうち (সিসমিক আইসোলেটর)।" },
+            { id: 29, text: "(29) インターネットでじょうほうをつたえて、りようするためのネットワークをこうちくするこうじををなんと言いいますか。", options: ["1. せつびこうじ", "2. でんきつうしんこうじ", "3. けんちくこうじ"], correct: 1, explanation: "সঠিক উত্তর: 2. でんきつうしんこうじ (টেলিযোগাযোগ ব্যবস্থা কাজ)।" },
+            { id: 30, text: "(30) つうしんケーブルがつかって、しんごうをでんそうするためのほうほうはなんですか。", options: ["1. ゆうせん", "2. むせん"], correct: 0, explanation: "সঠিক উত্তর: 1. ゆうせん (ওয়্যার্ড কমিউনিকেশন)।" }
+        ];
+
+        let currentIndex = 0;
+        let userAnswers = {};
+
+        const qNumberEl = document.getElementById('q-number');
+        const qStatusEl = document.getElementById('q-status');
+        const qTextEl = document.getElementById('q-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const jumpSelect = document.getElementById('jump-select');
+        const scoreCounter = document.getElementById('score-counter');
+        const answeredCountEl = document.getElementById('answered-count');
+        const progressBar = document.getElementById('progress-bar');
+        const resetBtn = document.getElementById('reset-btn');
+
+        function initApp() {
+            populateJumpSelect();
+            renderQuestion(currentIndex);
+            updateStats();
+
+            prevBtn.onclick = goToPrev;
+            nextBtn.onclick = goToNext;
+            jumpSelect.onchange = (e) => {
+                currentIndex = parseInt(e.target.value);
+                renderQuestion(currentIndex);
+            };
+            resetBtn.onclick = resetQuiz;
+        }
+
+        function populateJumpSelect() {
+            jumpSelect.innerHTML = '';
+            questions.forEach((q, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `Q${q.id}: ${q.text.substring(0, 22)}...`;
+                jumpSelect.appendChild(opt);
+            });
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            if(!q) return;
+
+            qNumberEl.textContent = `প্রশ্ন ${index + 1} / ${questions.length}`;
+            qTextEl.textContent = q.text;
+            jumpSelect.value = index;
+
+            const qImgContainer = document.getElementById('q-image-container');
+            if (q.text.includes("しゃしん") || q.text.includes("図") || q.text.includes("絵")) {
+                qImgContainer.classList.remove('hidden');
+            } else {
+                qImgContainer.classList.add('hidden');
+            }
+
+            optionsContainer.innerHTML = '';
+            const isAnswered = userAnswers.hasOwnProperty(q.id);
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-lg border text-sm font-medium transition flex items-center justify-between japanese-text `;
+
+                if (isAnswered) {
+                    const selectedOpt = userAnswers[q.id];
+                    if (optIdx === q.correct) {
+                        btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900', 'font-bold');
+                    } else if (optIdx === selectedOpt) {
+                        btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                    } else {
+                        btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-500', 'opacity-60');
+                    }
+                    btn.disabled = true;
+                } else {
+                    btn.classLi
